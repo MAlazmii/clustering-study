@@ -9,13 +9,23 @@ on three geometries. It records 225 fits, checks 150 against scikit-learn using
 the same initial centres, and plots the saved results. The experiment generates
 its own datasets locally.
 
-![Generating groups above learned k-means++ assignments across three fixed-seed datasets, with matched axes within each column](docs/images/geometry-gallery.png)
+![The same 600 overlapping synthetic points colored by generating group and k-means++ assignment. This fit had an adjusted Rand index of 0.714.](docs/images/overlapping-kmeans.png)
 
-The gallery uses the first declared dataset and initialization seeds (11 and 101).
-Each column compares the same points and coordinate scales. Colors identify
-groups within a panel, and dark crosses mark the learned centroids.
+The plot uses dataset seed 11 and initialization seed 101. Colors pair fitted
+clusters with the generating groups by best agreement. Crosses mark fitted
+centers.
 
 ## What the recorded run shows
+
+<details>
+<summary>Compare the three synthetic geometries</summary>
+
+![Generating groups above learned k-means++ assignments across three fixed-seed datasets, with matched axes within each column](docs/images/geometry-gallery.png)
+
+Each column compares the same points at the same coordinate scale using the first
+declared dataset and initialization seeds (11 and 101).
+
+</details>
 
 ![Adjusted Rand and silhouette scores from all 225 fits across three generated geometries](docs/images/quality-overview.png)
 
