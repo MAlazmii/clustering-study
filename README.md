@@ -16,7 +16,7 @@ its own datasets locally.
 
 The plot uses dataset seed 11 and initialization seed 101. Colors pair fitted
 clusters with the generating groups by best agreement. Crosses mark fitted
-centers.
+centers. [Stable release v0.1.0](https://github.com/MAlazmii/clustering-study/releases/tag/v0.1.0).
 
 ## What the recorded run shows
 
@@ -73,6 +73,20 @@ Expected: `[1.0, 9.0] 4.0 True`. The numerical core needs NumPy; the full study
 uses the pinned evaluation and plotting dependencies in `requirements.txt`.
 
 ## Reproduce the study and figures
+
+### Render the README figures
+
+After installing `requirements.txt`, run:
+
+```sh
+python scripts/render_readme_figures.py figures-readme
+```
+
+This reads the [published study](results/published/study.json) and writes
+`overlapping-kmeans.png` and `overlapping-kmeans-mobile.png` to a new directory.
+It verifies the saved dataset hash and the fit's nearest-centre assignments.
+
+### Rerun the experiment
 
 Run from this repository's root, after committing your intended source changes:
 
