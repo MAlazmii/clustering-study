@@ -8,15 +8,20 @@ invariants and identical-start library runs, and produces figures directly from
 saved evidence. All datasets are generated locally; no downloads or paid compute
 are needed to run the experiment after installing the dependencies.
 
-![All-seed adjusted Rand and silhouette scores on three generated geometries](docs/images/quality-overview.png)
+![Generating groups above learned k-means++ assignments across three fixed-seed datasets, with matched axes within each column](docs/images/geometry-gallery.png)
 
-Each panel contains 25 actual fits per method: five dataset seeds × five
-initialization seeds. Dots show every fit; thick bars show the interquartile range,
-dark marks show the median, and thin lines the minimum–maximum range. These are
-**synthetic-data results**, with dependent repetitions—not confidence intervals or
-real-world accuracy estimates.
+The gallery uses the first declared dataset and initialization seeds (11 and 101).
+Each column compares the same points and coordinate scales. Colors identify
+groups within a panel, and dark crosses mark the learned centroids.
 
 ## What the recorded run shows
+
+![Adjusted Rand and silhouette scores from all 225 fits across three generated geometries](docs/images/quality-overview.png)
+
+Each panel contains 25 fits per method (five dataset seeds × five initialization
+seeds). Dots show every fit, thick bars show the interquartile range, dark marks
+show the median, and thin lines show the minimum–maximum range. Ranges describe
+the observed synthetic-data fits. Repetitions share datasets.
 
 | Geometry | Random start: median ARI | k-means++: median ARI | Bisecting: median ARI |
 |---|---:|---:|---:|
@@ -81,11 +86,8 @@ The experiment runs 225 custom fits and 150 identical-start scikit-learn referen
 fits. Verification replays them. Library thread pools are limited to one; no cloud
 or GPU calls occur. The default study uses 600 points and k=3.
 
-![Fixed-seed generating components above and measured k-means++ assignments below](docs/images/geometry-gallery.png)
-
-This illustration always uses the first declared dataset and initialization seeds
-(11 and 101). It is not the best run selected after examining results. Colors are
-arbitrary cluster IDs within each panel; dark markers show learned centroids.
+The geometry gallery always uses the first declared dataset and initialization
+seeds. The quality figure includes every planned fit.
 
 ## Numerical contract
 
