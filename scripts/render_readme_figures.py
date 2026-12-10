@@ -114,9 +114,44 @@ def draw_mobile(data, output):
     plt.close(figure)
 
 
+def draw_readme(data, output):
+    points, groups, assignments, centers, ari = data
+    paper, ink, muted = "#faf7ee", "#302923", "#585045"
+    colors = np.asarray(["#09756b", "#ae432c", "#695093"])
+    figure = plt.figure(figsize=(9, 6.75), dpi=100, facecolor=paper)
+    figure.text(.075, .895, "Clustering overlapping points", color=ink,
+                fontsize=31, fontfamily="DejaVu Serif", weight="bold")
+    figure.text(.077, .818, "600 synthetic points · Same coordinates and scale",
+                color=muted, fontsize=20)
+
+    for left, label, point_groups, show_centers in (
+        (.073, "Generating groups", groups, False),
+        (.530, "k-means++ fit", assignments, True),
+    ):
+        axes = figure.add_axes([left, .205, .400, .533], facecolor=paper)
+        axes.set_title(label, loc="left", color=ink, fontsize=22, pad=12, weight="semibold")
+        axes.scatter(*points.T, c=colors[point_groups], s=20, alpha=.75, linewidths=0, zorder=2)
+        if show_centers:
+            axes.scatter(*centers.T, marker="x", s=105, c=ink, linewidths=2.5, zorder=3)
+        axes.axhline(0, linewidth=.9, color="#d7cbbc", zorder=0)
+        axes.axvline(0, linewidth=.9, color="#d7cbbc", zorder=0)
+        axes.set_xlim(-11, 11)
+        axes.set_ylim(-11, 11)
+        axes.set_aspect("equal", adjustable="box")
+        axes.set_xticks([])
+        axes.set_yticks([])
+        for spine in axes.spines.values():
+            spine.set_color("#c8bcab")
+
+    figure.text(.077, .092, f"Adjusted Rand index {ari:.3f}  ·  × fitted centre",
+                color=ink, fontsize=22)
+    figure.savefig(output, facecolor=paper, metadata={"Software": None})
+    plt.close(figure)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output_directory", type=Path, help="New directory for both PNGs")
+    parser.add_argument("output_directory", type=Path, help="New directory for the three PNGs")
     args = parser.parse_args()
     data = clustering_case(STUDY_DIR)
     try:
@@ -126,6 +161,7 @@ def main():
     with plt.style.context("default"):
         draw_wide(data, args.output_directory / "overlapping-kmeans.png")
         draw_mobile(data, args.output_directory / "overlapping-kmeans-mobile.png")
+        draw_readme(data, args.output_directory / "kmeans-readme.png")
 
 
 if __name__ == "__main__":

@@ -9,10 +9,7 @@ on three geometries. It records 225 fits, checks 150 against scikit-learn using
 the same initial centres, and plots the saved results. The experiment generates
 its own datasets locally.
 
-<picture>
-  <source media="(max-width: 767px)" srcset="docs/images/overlapping-kmeans-mobile.png">
-  <img src="docs/images/overlapping-kmeans.png" alt="The same 600 overlapping synthetic points colored by generating group and k-means++ assignment. This fit had an adjusted Rand index of 0.714.">
-</picture>
+<img src="docs/images/kmeans-readme.png" alt="The same 600 overlapping synthetic points colored by generating group and k-means++ assignment. This fit had an adjusted Rand index of 0.714." width="600">
 
 The plot uses dataset seed 11 and initialization seed 101. Colors pair fitted
 clusters with the generating groups by best agreement. Crosses mark fitted
@@ -83,8 +80,9 @@ python scripts/render_readme_figures.py figures-readme
 ```
 
 This reads the [published study](results/published/study.json) and writes
-`overlapping-kmeans.png` and `overlapping-kmeans-mobile.png` to a new directory.
-It verifies the saved dataset hash and the fit's nearest-centre assignments.
+[`kmeans-readme.png`](docs/images/kmeans-readme.png) and the two earlier layouts
+to a new directory. It verifies the saved dataset hash and the fit's
+nearest-centre assignments.
 
 ### Rerun the experiment
 
