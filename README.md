@@ -1,12 +1,13 @@
 # Clustering Study
 
-**How much do initialization and geometry change the clusters we find?**
+On the separated synthetic datasets, the median adjusted Rand index (ARI) was
+1.0. Some k-means runs still found poor partitions. I kept every fit so those
+runs stay visible.
 
-An independent NumPy study of random-start k-means, vanilla k-means++ and
-bisecting k-means. It records every planned seed, checks results against numerical
-invariants and identical-start library runs, and produces figures directly from
-saved evidence. All datasets are generated locally; no downloads or paid compute
-are needed to run the experiment after installing the dependencies.
+The NumPy study compares random-start k-means, k-means++ and bisecting k-means
+on three geometries. It records 225 fits, checks 150 against scikit-learn using
+the same initial centres, and plots the saved results. The experiment generates
+its own datasets locally.
 
 ![Generating groups above learned k-means++ assignments across three fixed-seed datasets, with matched axes within each column](docs/images/geometry-gallery.png)
 
@@ -29,11 +30,9 @@ the observed synthetic-data fits. Repetitions share datasets.
 | Overlapping | 0.718 | 0.727 | 0.574 |
 | Stretched | 0.852 | 0.852 | 0.605 |
 
-A median alone hides initialization failures: on separated data, some flat runs
-reach a poor local solution despite a median ARI of 1. The overlapping and
-stretched cases also show that a coherent geometric partition need not recover
-the generating groups. These are observations about this fixed experiment; they
-do not establish a universally best clustering method.
+The overlapping and stretched cases show another limit: clusters that look
+coherent can still disagree with the groups used to generate the points.
+These comparisons apply to the three synthetic geometries in this experiment.
 
 See [methods and limits](docs/methods.md), [validation status](docs/validation.md),
 and the [complete result record](results/published/study.json).
@@ -79,8 +78,9 @@ Both output directories must be new. A Git checkout is required for source
 provenance; an extracted source ZIP alone cannot supply the commit identity.
 The runner stores whether the checkout was clean. Only a clean run should be
 curated for publication. Verification reruns the algorithms and library checks,
-checks all source/input hashes, recomputes metrics and rejects incomplete evidence.
-It does not authenticate elapsed timings or prove that a record's author is honest.
+checks source and input hashes, recomputes metrics and rejects incomplete
+records. This verifies the numerical results and recorded hashes. Elapsed
+times are retained for reference and are not independently reproduced.
 
 The experiment runs 225 custom fits and 150 identical-start scikit-learn reference
 fits. Verification replays them. Library thread pools are limited to one; no cloud
