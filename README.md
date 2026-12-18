@@ -9,6 +9,8 @@ on three geometries. It records 225 fits, checks 150 against scikit-learn using
 the same initial centres, and plots the saved results. The experiment generates
 its own datasets locally.
 
+[Clustering algorithms](clustering_study/core.py) · [Experiment runner](clustering_study/experiment.py) · [Tests](tests/) · [Validation summary](docs/validation.md)
+
 <picture>
   <source media="(max-width: 767px)" srcset="docs/images/overlapping-kmeans-mobile.png">
   <img src="docs/images/overlapping-kmeans.png" alt="The same 600 overlapping synthetic points colored by generating group and k-means++ assignment. This fit had an adjusted Rand index of 0.714.">
